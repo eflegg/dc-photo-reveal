@@ -1,0 +1,53 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+
+.wp-block-create-block-dc-photo-reveal {
+	background-color: #21759b;
+	color: #fff;
+	padding: 2px;
+}
+img {
+	object-fit: cover;
+	height: 100%;
+	border: 2px solid blue;
+}
+
+.outer {
+	height: calc(750svh - 4rem);
+	border: 2px solid gold;
+	@media screen and (min-width: 480px) {
+		height: calc(600svh - 4rem);
+		border: 3px solid seagreen;
+	}
+}
+.inner {
+	border: 2px solid brown;
+	position: sticky;
+	top: 35px;
+	overflow: hidden;
+	height: 100svh;
+	margin-bottom: 100px;
+}
+.image-effect {
+	position: absolute;
+	top: 0;
+	left: 0;
+	img {
+		width: 100%;
+		height: 100%;
+	}
+}
+.fade-reveal {
+	// border: 2px solid springgreen;
+	width: 100%;
+	height: 100%;
+}
+
+.fade-image {
+	border: 2px solid blueviolet;
+	height: 100%;
+}
