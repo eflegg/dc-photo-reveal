@@ -5,8 +5,46 @@
   "version": "0.1.0",
   "title": "Dc Photo Reveal",
   "category": "widgets",
-  "icon": "smiley",
-  "description": "Example block scaffolded with Create Block tool.",
+  "attributes": {
+    "imageOneId": {
+      "type": "number"
+    },
+    "imageOneUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "imageOneAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "imageOneMobileId": {
+      "type": "number"
+    },
+    "imageOneMobileUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "imageTwoId": {
+      "type": "number"
+    },
+    "imageTwoUrl": {
+      "type": "string",
+      "default": ""
+    },
+    "imageTwoAlt": {
+      "type": "string",
+      "default": ""
+    },
+    "imageTwoMobileId": {
+      "type": "number"
+    },
+    "imageTwoMobileUrl": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "icon": "camera",
+  "description": "Damsbaek Carpentry custom photo reveal effect block",
   "example": {},
   "supports": {
     "html": false
@@ -15,6 +53,5 @@
   "editorScript": "file:./index.js",
   "editorStyle": "file:./index.css",
   "style": "file:./style-index.css",
-  "render": "file:./render.php",
   "viewScript": "file:./view.js"
 }

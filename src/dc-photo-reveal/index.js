@@ -13,6 +13,7 @@ import { registerBlockType } from '@wordpress/blocks';
  */
 import './style.scss';
 import Edit from './edit';
+import save from './save'; // Ensure this is imported
 import metadata from './block.json';
 
 /**
@@ -24,5 +25,6 @@ registerBlockType( metadata.name, {
 	/**
 	 * @see ./edit.jsx
 	 */
-	edit: Edit,
+	 edit: Edit,
+    save,
 } );

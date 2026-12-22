@@ -13,9 +13,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "default": () => (/* binding */ Edit)
 /* harmony export */ });
 /* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/block-editor */ "@wordpress/block-editor");
-/* harmony import */ var _editor_scss__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./editor.scss */ "./src/dc-photo-reveal/editor.scss");
-/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+/* harmony import */ var _editor_scss__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./editor.scss */ "./src/dc-photo-reveal/editor.scss");
+/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/block-editor */ "@wordpress/block-editor");
+/* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
 /**
  * Retrieves the translation of text.
  *
@@ -37,6 +38,7 @@ __webpack_require__.r(__webpack_exports__);
  */
 
 
+
 /**
  * The edit function describes the structure of your block in the context of the
  * editor. This represents what the editor will render when the block is used.
@@ -46,10 +48,133 @@ __webpack_require__.r(__webpack_exports__);
  * @return {Element} Element to render.
  */
 
-function Edit() {
-  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_3__.jsx)("p", {
-    ...(0,_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.useBlockProps)(),
-    children: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_0__.__)('Dc Photo Reveal – hello from the editor!', 'dc-photo-reveal')
+
+
+function MediaSlot({
+  label,
+  id,
+  url,
+  onSelect,
+  onClear
+}) {
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.MediaUploadCheck, {
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.MediaUpload, {
+      onSelect: onSelect,
+      allowedTypes: ['image'],
+      value: id,
+      render: ({
+        open
+      }) => /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+        className: "slot-control",
+        children: [url && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("img", {
+          src: url,
+          alt: "",
+          style: {
+            maxWidth: '100%',
+            height: 'auto'
+          }
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.Button, {
+          variant: "secondary",
+          onClick: open,
+          children: url ? `Replace ${label}` : `Select ${label}`
+        }), url && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.Button, {
+          variant: "link",
+          isDestructive: true,
+          onClick: onClear,
+          children: "Remove"
+        })]
+      })
+    })
+  });
+}
+function Edit({
+  attributes,
+  setAttributes
+}) {
+  const blockProps = (0,_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.useBlockProps)({
+    className: 'dual-responsive-images'
+  });
+  const {
+    imageOneId,
+    imageOneUrl,
+    imageOneAlt,
+    imageOneMobileId,
+    imageOneMobileUrl,
+    imageTwoId,
+    imageTwoUrl,
+    imageTwoAlt,
+    imageTwoMobileId,
+    imageTwoMobileUrl
+  } = attributes;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.Fragment, {
+    children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_2__.InspectorControls, {
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)(_wordpress_components__WEBPACK_IMPORTED_MODULE_3__.PanelBody, {
+        title: "Mobile Image Variants",
+        initialOpen: true,
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(MediaSlot, {
+          label: "Image 1 (Mobile)",
+          id: imageOneMobileId,
+          url: imageOneMobileUrl,
+          onSelect: media => setAttributes({
+            imageOneMobileId: media.id,
+            imageOneMobileUrl: media.url
+          }),
+          onClear: () => setAttributes({
+            imageOneMobileId: undefined,
+            imageOneMobileUrl: ''
+          })
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(MediaSlot, {
+          label: "Image 2 (Mobile)",
+          id: imageTwoMobileId,
+          url: imageTwoMobileUrl,
+          onSelect: media => setAttributes({
+            imageTwoMobileId: media.id,
+            imageTwoMobileUrl: media.url
+          }),
+          onClear: () => setAttributes({
+            imageTwoMobileId: undefined,
+            imageTwoMobileUrl: ''
+          })
+        })]
+      })
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsxs)("div", {
+      ...blockProps,
+      children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+        className: "dual-responsive-images__item",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(MediaSlot, {
+          label: "Image 1",
+          id: imageOneId,
+          url: imageOneUrl,
+          onSelect: media => setAttributes({
+            imageOneId: media.id,
+            imageOneUrl: media.url,
+            imageOneAlt: media.alt || ''
+          }),
+          onClear: () => setAttributes({
+            imageOneId: undefined,
+            imageOneUrl: '',
+            imageOneAlt: ''
+          })
+        })
+      }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)("div", {
+        className: "dual-responsive-images__item",
+        children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_4__.jsx)(MediaSlot, {
+          label: "Image 2",
+          id: imageTwoId,
+          url: imageTwoUrl,
+          onSelect: media => setAttributes({
+            imageTwoId: media.id,
+            imageTwoUrl: media.url,
+            imageTwoAlt: media.alt || ''
+          }),
+          onClear: () => setAttributes({
+            imageTwoId: undefined,
+            imageTwoUrl: '',
+            imageTwoAlt: ''
+          })
+        })
+      })]
+    })]
   });
 }
 
@@ -65,7 +190,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _wordpress_blocks__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/blocks */ "@wordpress/blocks");
 /* harmony import */ var _style_scss__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./style.scss */ "./src/dc-photo-reveal/style.scss");
 /* harmony import */ var _edit__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./edit */ "./src/dc-photo-reveal/edit.jsx");
-/* harmony import */ var _block_json__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./block.json */ "./src/dc-photo-reveal/block.json");
+/* harmony import */ var _save__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./save */ "./src/dc-photo-reveal/save.js");
+/* harmony import */ var _block_json__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./block.json */ "./src/dc-photo-reveal/block.json");
 /**
  * Registers a new block provided a unique name and an object defining its behavior.
  *
@@ -81,6 +207,7 @@ __webpack_require__.r(__webpack_exports__);
  */
 
 
+ // Ensure this is imported
 
 
 /**
@@ -88,12 +215,84 @@ __webpack_require__.r(__webpack_exports__);
  *
  * @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-registration/
  */
-(0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_0__.registerBlockType)(_block_json__WEBPACK_IMPORTED_MODULE_3__.name, {
+(0,_wordpress_blocks__WEBPACK_IMPORTED_MODULE_0__.registerBlockType)(_block_json__WEBPACK_IMPORTED_MODULE_4__.name, {
   /**
    * @see ./edit.jsx
    */
-  edit: _edit__WEBPACK_IMPORTED_MODULE_2__["default"]
+  edit: _edit__WEBPACK_IMPORTED_MODULE_2__["default"],
+  save: _save__WEBPACK_IMPORTED_MODULE_3__["default"]
 });
+
+/***/ },
+
+/***/ "./src/dc-photo-reveal/save.js"
+/*!*************************************!*\
+  !*** ./src/dc-photo-reveal/save.js ***!
+  \*************************************/
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "default": () => (/* binding */ Save)
+/* harmony export */ });
+/* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @wordpress/block-editor */ "@wordpress/block-editor");
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! react/jsx-runtime */ "react/jsx-runtime");
+
+
+function PictureSlot({
+  url,
+  alt,
+  mobileUrl,
+  customClasses
+}) {
+  if (!url) {
+    return null;
+  }
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("picture", {
+    className: "image-effect",
+    children: [mobileUrl && /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("source", {
+      media: "(max-width: 767px)",
+      srcSet: mobileUrl
+    }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("img", {
+      src: url,
+      alt: alt,
+      loading: "lazy"
+    })]
+  });
+}
+function Save({
+  attributes
+}) {
+  const blockProps = _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_0__.useBlockProps.save({
+    className: 'dual-responsive-images'
+  });
+  const {
+    imageOneUrl,
+    imageOneAlt,
+    imageOneMobileUrl,
+    imageTwoUrl,
+    imageTwoAlt,
+    imageTwoMobileUrl
+  } = attributes;
+  return /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+    ...blockProps,
+    children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("div", {
+      className: "outer",
+      children: /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsxs)("div", {
+        className: "inner",
+        children: [/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(PictureSlot, {
+          url: imageOneUrl,
+          alt: imageOneAlt,
+          mobileUrl: imageOneMobileUrl
+        }), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)(PictureSlot, {
+          url: imageTwoUrl,
+          alt: imageTwoAlt,
+          mobileUrl: imageTwoMobileUrl
+        })]
+      })
+    })
+  });
+}
 
 /***/ },
 
@@ -151,6 +350,16 @@ module.exports = window["wp"]["blocks"];
 
 /***/ },
 
+/***/ "@wordpress/components"
+/*!************************************!*\
+  !*** external ["wp","components"] ***!
+  \************************************/
+(module) {
+
+module.exports = window["wp"]["components"];
+
+/***/ },
+
 /***/ "@wordpress/i18n"
 /*!******************************!*\
   !*** external ["wp","i18n"] ***!
@@ -167,7 +376,7 @@ module.exports = window["wp"]["i18n"];
   \****************************************/
 (module) {
 
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"create-block/dc-photo-reveal","version":"0.1.0","title":"Dc Photo Reveal","category":"widgets","icon":"smiley","description":"Example block scaffolded with Create Block tool.","example":{},"supports":{"html":false},"textdomain":"dc-photo-reveal","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","render":"file:./render.php","viewScript":"file:./view.js"}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"create-block/dc-photo-reveal","version":"0.1.0","title":"Dc Photo Reveal","category":"widgets","attributes":{"imageOneId":{"type":"number"},"imageOneUrl":{"type":"string","default":""},"imageOneAlt":{"type":"string","default":""},"imageOneMobileId":{"type":"number"},"imageOneMobileUrl":{"type":"string","default":""},"imageTwoId":{"type":"number"},"imageTwoUrl":{"type":"string","default":""},"imageTwoAlt":{"type":"string","default":""},"imageTwoMobileId":{"type":"number"},"imageTwoMobileUrl":{"type":"string","default":""}},"icon":"camera","description":"Damsbaek Carpentry custom photo reveal effect block","example":{},"supports":{"html":false},"textdomain":"dc-photo-reveal","editorScript":"file:./index.js","editorStyle":"file:./index.css","style":"file:./style-index.css","viewScript":"file:./view.js"}');
 
 /***/ }
 
